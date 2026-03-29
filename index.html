@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Dashboard</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#FF3B30">
+
+    <!-- App Icon -->
+    <link rel="icon" href="https://i.ibb.co/TD5NJ1dH/pie-chart-3.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        body {
+            background: #000;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Loading screen with logo */
+        .loading-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #FF3B30;
+            font-family: Arial, sans-serif;
+        }
+
+        .loading-container img {
+            width: 80px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="loading-container" id="loader">
+    <img src="https://i.ibb.co/TD5NJ1dH/pie-chart-3.png" alt="logo">
+    <div>Loading TaskFlow...</div>
+</div>
+
+<iframe id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbziDaoA1uPQZosxvzleT5vGjbBBCyHCGiICdVVkexMXyxMZOE_OQoTd37rCX813ENr6/exec"
+    onload="document.getElementById('loader').style.display='none';">
+</iframe>
+
+<script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js')
+        .then(() => console.log('Service Worker Registered'));
+    }
+</script>
+
+</body>
+</html>
